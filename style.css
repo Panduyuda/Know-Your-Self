@@ -27,6 +27,7 @@ main{flex:1;width:100%;max-width:920px;margin:0 auto;padding:clamp(28px,6vw,64px
 .art{position:absolute;right:-8%;top:-4%;width:min(78vw,460px);opacity:.55;z-index:-1;transition:transform .2s ease-out}
 .art .rope{fill:none;stroke:var(--gold);stroke-width:3;stroke-dasharray:6 5;opacity:.7}
 .art .chain ellipse{fill:none;stroke:var(--gold);stroke-width:2}
+.art .gagg{fill:none;stroke:var(--gold);stroke-width:2.5;opacity:.85}
 .art .lockg{fill:none;stroke:var(--gold);stroke-width:3}
 .facts{list-style:none;padding:16px 0 0;margin:2em 0 0;display:flex;flex-wrap:wrap;gap:8px 28px;border-top:1px solid var(--line);color:var(--gray);font-size:.9rem}
 .facts li::before{content:"◆";color:var(--gold);font-size:.6rem;margin-right:10px}
