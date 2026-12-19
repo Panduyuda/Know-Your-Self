@@ -1,17 +1,22 @@
 // Run: node test.js
 const assert = require('assert');
-const { QUESTIONS, calculateScores, classify, itemValue } = require('./script.js');
+const { QUESTIONS, MEANING, calculateScores, classify, TYPES, CONTEXTS } = require('./script.js');
 let n = 0; const t = (name, f) => { f(); n++; console.log('ok -', name); };
-t('30 questions', () => assert.strictEqual(QUESTIONS.length, 30));
-t('5 per dimension', () => { const c = {}; QUESTIONS.forEach(q => c[q.dim] = (c[q.dim] || 0) + 1); assert.deepStrictEqual(Object.values(c), [5,5,5,5,5,5]); });
-t('15 D and 15 S items', () => { assert.strictEqual(QUESTIONS.filter(q => q.scale === 'D').length, 15); assert.strictEqual(QUESTIONS.filter(q => q.scale === 'S').length, 15); });
-t('reverse scoring', () => { assert.strictEqual(itemValue(1, true), 4); assert.strictEqual(itemValue(4, true), 1); assert.strictEqual(itemValue(3, false), 3); });
-t('score range 0-100 for all-uniform answers', () => { for (let a = 1; a <= 4; a++) { const s = calculateScores(Array(30).fill(a)); [s.dominance, s.submissiveness].forEach(v => assert(v >= 0 && v <= 100)); } });
-t('extremes', () => {
-  const ans = QUESTIONS.map(q => q.scale === 'D' ? (q.rev ? 1 : 4) : (q.rev ? 4 : 1));
-  assert.deepStrictEqual(calculateScores(ans), { dominance: 100, submissiveness: 0 });
-});
+const all = k => QUESTIONS.map(q => q.opts.findIndex(o => o.m === k) + 1);
+t('exactly 30 questions', () => assert.strictEqual(QUESTIONS.length, 30));
+t('composition 18 scenario / 8 reflective / 4 preference', () => { const c = {}; QUESTIONS.forEach(q => c[q.kind] = (c[q.kind] || 0) + 1); assert.deepStrictEqual(c, { S: 18, R: 8, P: 4 }); });
+t('all 7 contexts used, none dominates (<=6 each)', () => { const c = {}; QUESTIONS.forEach(q => c[q.ctx] = (c[q.ctx] || 0) + 1); assert.strictEqual(Object.keys(c).length, Object.keys(CONTEXTS).length); Object.values(c).forEach(v => assert(v <= 6 && v >= 2)); });
+t('each question has 4 options, one per meaning D/S/B/A, with indicators', () => QUESTIONS.forEach(q => { assert.strictEqual(q.opts.length, 4); assert.deepStrictEqual(q.opts.map(o => o.m).sort(), ['A','B','D','S']); q.opts.forEach(o => { assert.strictEqual(o.d, MEANING[o.m].d); assert.strictEqual(o.s, MEANING[o.m].s); assert(o.t.length > 10); }); }));
+t('option position does not reveal meaning', () => { ['D','S','B','A'].forEach(k => { const pos = new Set(QUESTIONS.map(q => q.opts.findIndex(o => o.m === k))); assert.strictEqual(pos.size, 4); }); });
+t('no banned/transparent words in questions or options', () => { const bad = /dominan|submissi|control|kendali|submission|bdsm|patuh|menguasai/i; QUESTIONS.forEach(q => { assert(!bad.test(q.text)); q.opts.forEach(o => assert(!bad.test(o.t), o.t)); }); });
+t('option lengths balanced across meanings (avg within 30%)', () => { const L = {}; QUESTIONS.forEach(q => q.opts.forEach(o => (L[o.m] = L[o.m] || []).push(o.t.length))); const avg = Object.values(L).map(a => a.reduce((x, y) => x + y) / a.length); assert(Math.max(...avg) / Math.min(...avg) < 1.3, avg.join()); });
+t('axes independent: B gives both high, A both low', () => { assert(MEANING.B.d >= 3 && MEANING.B.s >= 3); assert(MEANING.A.d <= 2 && MEANING.A.s <= 2); });
+t('all-D => 100/0 DOMINANT', () => { const s = calculateScores(all('D')); assert.deepStrictEqual(s, { dominance: 100, submissiveness: 0 }); assert.strictEqual(classify(s.dominance, s.submissiveness), 'DOMINANT'); });
+t('all-S => 0/100 SUBMISSIVE', () => { const s = calculateScores(all('S')); assert.deepStrictEqual(s, { dominance: 0, submissiveness: 100 }); assert.strictEqual(classify(0, 100), 'SUBMISSIVE'); });
+t('all-B => 67/67 BALANCED', () => { const s = calculateScores(all('B')); assert.deepStrictEqual(s, { dominance: 67, submissiveness: 67 }); assert.strictEqual(classify(67, 67), 'BALANCED'); });
+t('all-A => 33/33 ADAPTIVE', () => { const s = calculateScores(all('A')); assert.deepStrictEqual(s, { dominance: 33, submissiveness: 33 }); assert.strictEqual(classify(33, 33), 'ADAPTIVE'); });
+t('scores always within 0-100 (5000 pseudo-random answer sets)', () => { let x = 12345; const r = () => (x = (x * 1103515245 + 12345) % 2147483648) / 2147483648; const seen = new Set(); for (let k = 0; k < 5000; k++) { const a = QUESTIONS.map(() => 1 + Math.floor(r() * 4)); const s = calculateScores(a); [s.dominance, s.submissiveness].forEach(v => assert(Number.isInteger(v) && v >= 0 && v <= 100)); seen.add(classify(s.dominance, s.submissiveness)); } assert(seen.size >= 3); });
 t('boundary diff 15', () => { assert.strictEqual(classify(65, 50), 'DOMINANT'); assert.strictEqual(classify(64, 50), 'ADAPTIVE'); assert.strictEqual(classify(50, 65), 'SUBMISSIVE'); assert.strictEqual(classify(50, 64), 'ADAPTIVE'); });
-t('boundary score 60', () => { assert.strictEqual(classify(60, 60), 'BALANCED'); assert.strictEqual(classify(59, 60), 'ADAPTIVE'); assert.strictEqual(classify(60, 59), 'ADAPTIVE'); assert.strictEqual(classify(70, 60), 'BALANCED'); });
-t('exhaustive and valid over all integer pairs', () => { const ok = ['DOMINANT','SUBMISSIVE','BALANCED','ADAPTIVE']; for (let d = 0; d <= 100; d++) for (let s = 0; s <= 100; s++) assert(ok.includes(classify(d, s))); });
+t('boundary score 60', () => { assert.strictEqual(classify(60, 60), 'BALANCED'); assert.strictEqual(classify(59, 60), 'ADAPTIVE'); assert.strictEqual(classify(60, 59), 'ADAPTIVE'); });
+t('classification exhaustive over all 0-100 pairs; every type has content', () => { const seen = new Set(); for (let d = 0; d <= 100; d++) for (let s = 0; s <= 100; s++) seen.add(classify(d, s)); assert.deepStrictEqual([...seen].sort(), ['ADAPTIVE','BALANCED','DOMINANT','SUBMISSIVE']); seen.forEach(k => assert(TYPES[k].desc && TYPES[k].card && TYPES[k].str.length)); });
 console.log(n + ' tests passed');

@@ -3,68 +3,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Know Your Style — Dominant vs Submissive Personality Test</title>
-<meta name="description" content="Discover How You Think, Act, and Interact. Tes refleksi kepribadian gratis, tanpa registrasi.">
+<title>Know Your Self — Discover Your Hidden Side (21+)</title>
+<meta name="description" content="Explore Your Power. Understand Your Nature. Pengalaman refleksi kepribadian untuk dewasa 21+.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top"><button class="logo" id="logo" aria-label="Know Your Style, kembali ke beranda">KNOW YOUR STYLE</button></header>
+<div class="grain" aria-hidden="true"></div>
+<header class="top" id="top"><button class="logo" id="logo" aria-label="Know Your Self, ke beranda">KNOW YOUR SELF</button><span class="label">Adults only · 21+</span></header>
 <main id="main">
 
-<section class="view" id="view-landing" aria-labelledby="h-landing">
-  <p class="tagline">Discover How You Think, Act, and Interact.</p>
-  <h1 id="h-landing">Understand the way you show up.</h1>
-  <p class="lead">Are you naturally dominant, quietly supportive, balanced, or adaptable? Discover your interpersonal tendencies through a thoughtful personality experience.</p>
-  <ul class="facts">
-    <li>30 carefully designed questions</li><li>Approximately 5–7 minutes</li><li>No registration required</li><li>Free personality reflection</li>
-  </ul>
-  <div class="actions"><button class="btn primary" data-go="instructions">START THE TEST</button><button class="btn ghost" id="how">HOW IT WORKS</button></div>
-  <section id="types" class="types" aria-labelledby="h-types">
-    <h2 id="h-types">Four ways of showing up</h2>
+<section class="view age" id="view-age" hidden aria-labelledby="h-age">
+  <svg class="lock" viewBox="0 0 48 56" aria-hidden="true"><rect x="6" y="24" width="36" height="28" rx="4"/><path d="M14 24v-8a10 10 0 0 1 20 0v8"/><circle cx="24" cy="38" r="3"/></svg>
+  <h1 id="h-age">THIS EXPERIENCE IS FOR ADULTS ONLY</h1>
+  <p class="lead">By entering this experience, you confirm that you are at least 21 years old.</p>
+  <div class="actions c"><button class="btn primary" id="age-yes">I AM 21 OR OLDER</button><button class="btn ghost" id="age-no">EXIT</button></div>
+  <p class="note">Ini adalah konfirmasi mandiri, bukan verifikasi usia resmi. Kami tidak meminta identitas atau dokumen apa pun. Konfirmasi Anda disimpan di LocalStorage perangkat ini.</p>
+</section>
+
+<section class="view age" id="view-denied" hidden aria-labelledby="h-den">
+  <h1 id="h-den">Access not granted</h1>
+  <p class="lead">Pengalaman ini hanya untuk pengguna berusia minimal 21 tahun. Anda dapat menutup halaman ini.</p>
+  <div class="actions c"><button class="btn ghost" id="age-retry">Ulangi konfirmasi usia</button></div>
+</section>
+
+<section class="view" id="view-landing" hidden aria-labelledby="h-landing">
+  <div class="hero">
+    <svg class="art" id="art" viewBox="0 0 400 400" aria-hidden="true"><defs><radialGradient id="g" cx="50%" cy="40%"><stop offset="0" stop-color="#702D42" stop-opacity=".75"/><stop offset="1" stop-color="#101010" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="200" cy="190" r="190" fill="url(#g)"/>
+      <path class="rope" d="M30 330C110 250 90 140 200 150S300 60 370 40M30 300C110 220 90 110 200 120S300 30 370 10"/>
+      <g class="chain"><ellipse cx="60" cy="370" rx="16" ry="9"/><ellipse cx="92" cy="370" rx="16" ry="9"/><ellipse cx="124" cy="370" rx="16" ry="9"/><ellipse cx="156" cy="370" rx="16" ry="9"/></g>
+      <g class="lockg" transform="translate(160 150)"><rect x="0" y="38" width="80" height="62" rx="8"/><path d="M14 38V24a26 26 0 0 1 52 0v14"/><circle cx="40" cy="64" r="6"/></g></svg>
+    <p class="label gold">Adult Personality Experience | 21+</p>
+    <h1 id="h-landing">Discover Your Hidden Side.</h1>
+    <p class="tag">Explore Your Power. Understand Your Nature.</p>
+    <p class="lead">Explore your personality, understand your tendencies, and discover how you navigate power, trust, and connection.</p>
+    <div class="actions"><button class="btn primary" data-go="instructions">BEGIN YOUR JOURNEY</button><button class="btn ghost" id="how">EXPLORE THE EXPERIENCE</button></div>
+    <ul class="facts"><li>30 situational questions</li><li>5–7 minutes</li><li>No registration</li><li>Private, on-device</li></ul>
+  </div>
+  <section id="types" aria-labelledby="h-types">
+    <p class="num">01 / The Experience</p>
+    <h2 id="h-types">Everyone has a different relationship with control, independence, trust, and vulnerability.</h2>
+    <p class="lead">Discover where your personality naturally stands.</p>
     <div class="grid" id="type-grid"></div>
-    <p class="note"><strong>Privasi:</strong> jawaban hanya disimpan di browser Anda (LocalStorage) agar tes bisa dilanjutkan, dan dihapus saat tes selesai atau diulang. Tidak ada nama, email, atau data yang dikirim ke server.</p>
-    <p class="note">Tes ini adalah alat refleksi untuk hiburan dan pengenalan diri, bukan diagnosis psikologis atau alat ukur klinis yang tervalidasi.</p>
+    <p class="num">02 / Privacy</p>
+    <p class="note">Jawaban hanya disimpan di browser Anda (LocalStorage) agar tes bisa dilanjutkan, dan dihapus saat tes selesai atau diulang. Tidak ada nama, email, atau data yang dikirim ke server.</p>
+    <p class="note">Hasil adalah refleksi diri dan eksplorasi kecenderungan perilaku, bukan diagnosis psikologis atau penentu identitas maupun preferensi seksual.</p>
   </section>
 </section>
 
 <section class="view" id="view-instructions" hidden aria-labelledby="h-ins">
-  <h1 id="h-ins">Sebelum mulai</h1>
-  <blockquote>Answer based on how you generally behave, not how you think you should behave.</blockquote>
-  <p class="lead">Tidak ada jawaban benar atau salah. Pilih yang paling menggambarkan kebiasaan Anda.</p>
-  <ol class="scale"><li><b>1</b> Sangat Tidak Setuju</li><li><b>2</b> Tidak Setuju</li><li><b>3</b> Setuju</li><li><b>4</b> Sangat Setuju</li></ol>
+  <p class="num">Before you begin</p>
+  <h1 id="h-ins">Answer how you actually move through life.</h1>
+  <p class="lead">Kuis ini mengeksplorasi kecenderungan kepribadian, gaya interaksi, cara mengambil keputusan, kepercayaan, kendali, dan kerja sama melalui situasi sehari-hari.</p>
+  <blockquote>Pilih jawaban yang paling menggambarkan kebiasaanmu, bukan yang menurutmu paling ideal. Tidak ada jawaban benar atau salah.</blockquote>
+  <p class="note">Kuis tidak mampu membaca alam bawah sadar atau menghasilkan diagnosis. Hasil baru muncul setelah 30 pertanyaan selesai.</p>
   <div class="actions"><button class="btn primary" id="begin">BEGIN ASSESSMENT</button><button class="btn ghost" data-go="landing">Kembali</button></div>
 </section>
 
 <section class="view" id="view-assessment" hidden aria-labelledby="q-text">
-  <div class="meta"><span id="q-num"></span><span id="q-cat"></span></div>
-  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="30" id="pbar"><i id="pfill"></i></div>
+  <div class="meta"><span id="q-num"></span><span id="q-cat" class="label"></span></div>
+  <div class="bar" role="progressbar" aria-label="Progres tes" aria-valuemin="0" aria-valuemax="30" id="pbar"><i id="pfill"></i></div>
+  <p class="note" id="q-done"></p>
   <form id="q-form" class="qcard" novalidate>
     <fieldset><legend id="q-text" tabindex="-1"></legend><div id="options" class="options"></div></fieldset>
     <p class="err" id="q-err" role="alert" hidden>Pilih salah satu jawaban untuk melanjutkan.</p>
   </form>
+  <p class="note">Take your time. There are no right or wrong answers.</p>
   <div class="actions"><button class="btn ghost" id="prev">Previous</button><button class="btn primary" id="next">Next</button></div>
   <button class="link" id="exit">Keluar dari tes</button>
 </section>
 
+<section class="view c" id="view-loading" hidden aria-live="polite"><svg class="lock pulse" viewBox="0 0 48 56" aria-hidden="true"><rect x="6" y="24" width="36" height="28" rx="4"/><path d="M14 24v-8a10 10 0 0 1 20 0v8"/></svg><p class="label gold">Preparing your profile…</p></section>
+
 <section class="view" id="view-result" hidden aria-labelledby="r-name">
-  <article class="idcard"><span class="initial" id="r-init" aria-hidden="true"></span><div><p class="tagline" id="r-tag"></p><h1 id="r-name"></h1><p id="r-desc"></p></div></article>
+  <p class="num">Your Personality Profile</p>
+  <article class="idcard"><span class="initial" id="r-init" aria-hidden="true"></span><div><p class="tag" id="r-tag"></p><h1 id="r-name"></h1><p id="r-desc"></p></div></article>
   <h2>Score</h2>
   <div class="scores" id="r-scores"></div>
   <p class="note" id="r-diff"></p>
   <h2>Personality Insights</h2><div class="grid" id="r-insights"></div>
-  <h2>Personal Development</h2><div class="grid" id="r-dev"></div>
-  <div class="actions"><button class="btn primary" id="share">Share</button><button class="btn" id="download">Download result</button><button class="btn ghost" id="retake">Retake test</button></div>
+  <h2>Personal Growth</h2><div class="grid" id="r-dev"></div>
+  <div class="actions"><button class="btn primary" id="share">Share Result</button><button class="btn" id="download">Download Result Card</button><button class="btn ghost" id="retake">Retake test</button></div>
   <p class="note" id="toast" role="status" aria-live="polite"></p>
-  <p class="note">Tes ini adalah alat refleksi untuk hiburan dan pengenalan diri, bukan diagnosis psikologis.</p>
+  <p class="note">Refleksi diri untuk hiburan dan pengenalan diri, bukan diagnosis psikologis.</p>
 </section>
 </main>
 
-<dialog id="dlg"><form method="dialog"><p>Keluar dari tes? Progres Anda tetap tersimpan dan bisa dilanjutkan, atau Anda bisa mengulang dari awal.</p>
+<dialog id="dlg"><form method="dialog"><p>Keluar dari tes? Progres tetap tersimpan, atau Anda bisa mengulang dari awal.</p>
 <div class="actions"><button class="btn ghost" value="stay">Lanjut tes</button><button class="btn" value="leave">Keluar, simpan progres</button><button class="btn primary" value="reset">Hapus & ulang</button></div></form></dialog>
-<footer>Know Your Style · Refleksi kepribadian, bukan diagnosis.</footer>
+<footer>Know Your Self · 21+ · <button class="link" id="wipe">Hapus data lokal & ulangi konfirmasi usia</button></footer>
 <script src="script.js"></script>
 </body>
 </html>
