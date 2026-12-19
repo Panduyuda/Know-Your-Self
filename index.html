@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Know Your Style — Dominant vs Submissive Personality Test</title>
+<meta name="description" content="Discover How You Think, Act, and Interact. Tes refleksi kepribadian gratis, tanpa registrasi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><button class="logo" id="logo" aria-label="Know Your Style, kembali ke beranda">KNOW YOUR STYLE</button></header>
+<main id="main">
+
+<section class="view" id="view-landing" aria-labelledby="h-landing">
+  <p class="tagline">Discover How You Think, Act, and Interact.</p>
+  <h1 id="h-landing">Understand the way you show up.</h1>
+  <p class="lead">Are you naturally dominant, quietly supportive, balanced, or adaptable? Discover your interpersonal tendencies through a thoughtful personality experience.</p>
+  <ul class="facts">
+    <li>30 carefully designed questions</li><li>Approximately 5–7 minutes</li><li>No registration required</li><li>Free personality reflection</li>
+  </ul>
+  <div class="actions"><button class="btn primary" data-go="instructions">START THE TEST</button><button class="btn ghost" id="how">HOW IT WORKS</button></div>
+  <section id="types" class="types" aria-labelledby="h-types">
+    <h2 id="h-types">Four ways of showing up</h2>
+    <div class="grid" id="type-grid"></div>
+    <p class="note"><strong>Privasi:</strong> jawaban hanya disimpan di browser Anda (LocalStorage) agar tes bisa dilanjutkan, dan dihapus saat tes selesai atau diulang. Tidak ada nama, email, atau data yang dikirim ke server.</p>
+    <p class="note">Tes ini adalah alat refleksi untuk hiburan dan pengenalan diri, bukan diagnosis psikologis atau alat ukur klinis yang tervalidasi.</p>
+  </section>
+</section>
+
+<section class="view" id="view-instructions" hidden aria-labelledby="h-ins">
+  <h1 id="h-ins">Sebelum mulai</h1>
+  <blockquote>Answer based on how you generally behave, not how you think you should behave.</blockquote>
+  <p class="lead">Tidak ada jawaban benar atau salah. Pilih yang paling menggambarkan kebiasaan Anda.</p>
+  <ol class="scale"><li><b>1</b> Sangat Tidak Setuju</li><li><b>2</b> Tidak Setuju</li><li><b>3</b> Setuju</li><li><b>4</b> Sangat Setuju</li></ol>
+  <div class="actions"><button class="btn primary" id="begin">BEGIN ASSESSMENT</button><button class="btn ghost" data-go="landing">Kembali</button></div>
+</section>
+
+<section class="view" id="view-assessment" hidden aria-labelledby="q-text">
+  <div class="meta"><span id="q-num"></span><span id="q-cat"></span></div>
+  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="30" id="pbar"><i id="pfill"></i></div>
+  <form id="q-form" class="qcard" novalidate>
+    <fieldset><legend id="q-text" tabindex="-1"></legend><div id="options" class="options"></div></fieldset>
+    <p class="err" id="q-err" role="alert" hidden>Pilih salah satu jawaban untuk melanjutkan.</p>
+  </form>
+  <div class="actions"><button class="btn ghost" id="prev">Previous</button><button class="btn primary" id="next">Next</button></div>
+  <button class="link" id="exit">Keluar dari tes</button>
+</section>
+
+<section class="view" id="view-result" hidden aria-labelledby="r-name">
+  <article class="idcard"><span class="initial" id="r-init" aria-hidden="true"></span><div><p class="tagline" id="r-tag"></p><h1 id="r-name"></h1><p id="r-desc"></p></div></article>
+  <h2>Score</h2>
+  <div class="scores" id="r-scores"></div>
+  <p class="note" id="r-diff"></p>
+  <h2>Personality Insights</h2><div class="grid" id="r-insights"></div>
+  <h2>Personal Development</h2><div class="grid" id="r-dev"></div>
+  <div class="actions"><button class="btn primary" id="share">Share</button><button class="btn" id="download">Download result</button><button class="btn ghost" id="retake">Retake test</button></div>
+  <p class="note" id="toast" role="status" aria-live="polite"></p>
+  <p class="note">Tes ini adalah alat refleksi untuk hiburan dan pengenalan diri, bukan diagnosis psikologis.</p>
+</section>
+</main>
+
+<dialog id="dlg"><form method="dialog"><p>Keluar dari tes? Progres Anda tetap tersimpan dan bisa dilanjutkan, atau Anda bisa mengulang dari awal.</p>
+<div class="actions"><button class="btn ghost" value="stay">Lanjut tes</button><button class="btn" value="leave">Keluar, simpan progres</button><button class="btn primary" value="reset">Hapus & ulang</button></div></form></dialog>
+<footer>Know Your Style · Refleksi kepribadian, bukan diagnosis.</footer>
+<script src="script.js"></script>
+</body>
+</html>
